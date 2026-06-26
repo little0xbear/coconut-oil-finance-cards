@@ -3,238 +3,376 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Finance Cards — Coconut Oil Operations</title>
+<title>Where the Money Goes — Coconut Oil Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,800;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #faf7f2;
-    --card-bg: #ffffff;
-    --text: #2c1e10;
-    --muted: #8a7560;
-    --border: #ede5d8;
-    --accent: #c4a26a;
-    --dark: #4a3520;
-    --capex: #2d8659;
-    --opex: #d48418;
-    --wc: #2470a8;
-    --cogs: #c0392b;
-    --dep: #8e44ad;
-    --sunk: #6b7b8c;
-    --summary: #b8860b;
+    --bg: #f8f4ee;
+    --bg-warm: #f3ebe0;
+    --ink: #2a1d0f;
+    --ink-soft: #5c4632;
+    --muted: #9a8470;
+    --line: #e6dccf;
+    --gold: #b8860b;
+    --gold-soft: #f0d878;
+    --green: #2d7a4f;
+    --orange: #c4700f;
+    --blue: #2470a8;
+    --red: #b83a2e;
+    --purple: #7e3d8e;
+    --slate: #5d6b7e;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
-    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
     background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
+    color: var(--ink);
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
+  .serif { font-family: 'Fraunces', Georgia, serif; }
 
-  /* Hero */
+  /* HERO */
   .hero {
-    background: linear-gradient(135deg, #4a3520 0%, #6b4a2e 100%);
-    color: #fff;
+    background: linear-gradient(160deg, #3a2810 0%, #5c3e1e 60%, #7a562e 100%);
+    color: #fff8ee;
+    padding: 80px 24px 64px;
     text-align: center;
-    padding: 60px 24px 50px;
     position: relative;
     overflow: hidden;
   }
-  .hero::before {
-    content: '🥥';
+  .hero::after {
+    content: '';
     position: absolute;
-    font-size: 8rem;
-    opacity: 0.06;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    bottom: 0; left: 0; right: 0;
+    height: 40px;
+    background: var(--bg);
+    clip-path: polygon(0 100%, 100% 100%, 100% 0, 0 40%, 0 100%);
   }
-  .hero h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; }
-  .hero p { opacity: 0.8; font-size: 1rem; }
-
-  /* Process bar */
-  .process-wrap {
-    background: #fff;
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    border-bottom: 1px solid var(--border);
+  .hero-emoji { font-size: 3rem; margin-bottom: 16px; }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 12px;
   }
-  .process {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    justify-content: center;
-    font-size: 0.85rem;
-  }
-  .process .step {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 14px;
-    background: #faf6f0;
-    border-radius: 30px;
-    font-weight: 600;
-    color: var(--dark);
-  }
-  .process .arrow { color: var(--accent); font-size: 1.1rem; }
-
-  /* Cards layout */
-  .container {
-    max-width: 720px;
+  .hero h1 em { font-style: italic; color: var(--gold-soft); }
+  .hero .lede {
+    font-size: 1.05rem;
+    opacity: 0.82;
+    max-width: 480px;
     margin: 0 auto;
-    padding: 32px 16px 60px;
+    font-weight: 400;
   }
+
+  /* PROCESS FLOW */
+  .flow {
+    max-width: 600px;
+    margin: 40px auto 0;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .flow-step .circle {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .flow-step .lbl {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .flow-arrow {
+    color: var(--gold);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 2px;
+    margin-bottom: 20px;
+  }
+
+  /* CONTENT */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 20px 60px;
+  }
+
+  .intro {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .intro p {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* CARDS */
   .card {
-    background: var(--card-bg);
-    border-radius: 20px;
-    padding: 0;
-    margin-bottom: 24px;
-    box-shadow: 0 2px 16px rgba(78,54,32,0.06);
+    background: #fff;
+    border-radius: 24px;
+    margin-bottom: 28px;
     overflow: hidden;
-    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 3px rgba(60,40,15,0.04), 0 8px 24px rgba(60,40,15,0.04);
+    border: 1px solid var(--line);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
   .card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(78,54,32,0.12);
+    box-shadow: 0 1px 3px rgba(60,40,15,0.04), 0 16px 40px rgba(60,40,15,0.08);
   }
-  .card-top {
-    padding: 24px 24px 0;
-    border-top: 5px solid;
+
+  .card-band {
+    height: 5px;
   }
-  .card-header {
+
+  .card-inner { padding: 32px 28px; }
+
+  .card-head {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 16px;
+    gap: 16px;
+    margin-bottom: 24px;
   }
-  .card-icon {
-    font-size: 2.2rem;
+  .card-num {
+    font-family: 'Fraunces', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
     line-height: 1;
-    width: 52px;
-    height: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    opacity: 0.15;
+  }
+  .card-headtext { flex: 1; }
+  .card-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 2px;
+  }
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .narrative {
+    font-size: 0.97rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    margin-bottom: 24px;
+  }
+  .narrative strong { color: var(--ink); font-weight: 700; }
+
+  .callout {
+    background: var(--bg-warm);
     border-radius: 14px;
-    background: #faf6f0;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    border-left: 3px solid;
   }
-  .card-titles { flex: 1; }
-  .card-title { font-size: 1.25rem; font-weight: 800; color: var(--dark); }
-  .card-subtitle { font-size: 0.82rem; color: var(--muted); }
-  .card-body { padding: 0 24px 24px; }
-
-  .definition {
-    background: #faf6f0;
-    border-radius: 12px;
-    padding: 16px 18px;
-    margin-bottom: 18px;
-    font-size: 0.93rem;
-  }
-  .definition strong { color: var(--dark); }
-
-  .section-label {
+  .callout-title {
     font-size: 0.72rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--muted);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
-
-  .example-list { list-style: none; margin-bottom: 18px; }
-  .example-list li {
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 0.9rem;
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
+  .callout-body {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
   }
-  .example-list li:last-child { border-bottom: none; }
+  .callout-body strong { color: var(--ink); }
 
-  .stage {
+  .pill {
+    display: inline-block;
     font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    vertical-align: middle;
+  }
+
+  .examples {
+    display: grid;
+    gap: 0;
+    margin-bottom: 24px;
+  }
+  .ex-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+  }
+  .ex-item:last-child { border-bottom: none; }
+  .ex-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transform: translateY(-2px);
+  }
+  .ex-text { flex: 1; }
+  .ex-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
     padding: 2px 7px;
     border-radius: 4px;
-    font-weight: 700;
     white-space: nowrap;
-    margin-left: auto;
   }
-  .stage-1 { background: #fef3e6; color: #a06a20; }
-  .stage-2 { background: #e8f5ec; color: #2d6a4f; }
-  .stage-all { background: #ede5d8; color: #6b5640; }
+  .tag-1 { background: #fef0dc; color: #9a6810; }
+  .tag-2 { background: #e0f0e8; color: #256840; }
+  .tag-all { background: #ece5da; color: #5c4632; }
 
-  .rule {
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-size: 0.86rem;
-    border-left: 4px solid var(--accent);
-    background: #f7f1e6;
-  }
-  .rule strong { color: var(--dark); }
-
-  /* Accent colors */
-  .c-capex { border-top-color: var(--capex); }
-  .c-capex .card-icon { background: #e8f5ec; }
-  .c-capex .stage { background: #e8f5ec; color: var(--capex); }
-
-  .c-opex { border-top-color: var(--opex); }
-  .c-opex .card-icon { background: #fef3e6; }
-
-  .c-wc { border-top-color: var(--wc); }
-  .c-wc .card-icon { background: #e3f0fb; }
-
-  .c-cogs { border-top-color: var(--cogs); }
-  .c-cogs .card-icon { background: #fbe5e3; }
-
-  .c-dep { border-top-color: var(--dep); }
-  .c-dep .card-icon { background: #f3e8f7; }
-
-  .c-sunk { border-top-color: var(--sunk); }
-  .c-sunk .card-icon { background: #eceef1; }
-
-  .c-summary { border-top-color: var(--summary); }
-  .c-summary .card-icon { background: #fef5dc; }
-
-  /* Comparison table */
-  .compare-wrap { overflow-x: auto; }
-  .compare {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.82rem;
+  .takeaway {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
     margin-top: 4px;
   }
-  .compare th {
-    background: var(--dark);
-    color: #fff;
-    padding: 10px 12px;
+  .takeaway-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .takeaway-text {
+    font-family: 'Fraunces', serif;
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* Accent themes per card */
+  .c-capex .card-band, .c-capex .card-num { background: var(--green); }
+  .c-capex .card-band { background: var(--green); }
+  .c-capex .card-num { color: var(--green); }
+  .c-capex .card-label { color: var(--green); }
+  .c-capex .callout { border-left-color: var(--green); }
+  .c-capex .callout-title { color: var(--green); }
+  .c-capex .ex-dot { background: var(--green); }
+
+  .c-opex .card-num { color: var(--orange); }
+  .c-opex .card-label { color: var(--orange); }
+  .c-opex .card-band { background: var(--orange); }
+  .c-opex .callout { border-left-color: var(--orange); }
+  .c-opex .callout-title { color: var(--orange); }
+  .c-opex .ex-dot { background: var(--orange); }
+
+  .c-wc .card-num { color: var(--blue); }
+  .c-wc .card-label { color: var(--blue); }
+  .c-wc .card-band { background: var(--blue); }
+  .c-wc .callout { border-left-color: var(--blue); }
+  .c-wc .callout-title { color: var(--blue); }
+  .c-wc .ex-dot { background: var(--blue); }
+
+  .c-cogs .card-num { color: var(--red); }
+  .c-cogs .card-label { color: var(--red); }
+  .c-cogs .card-band { background: var(--red); }
+  .c-cogs .callout { border-left-color: var(--red); }
+  .c-cogs .callout-title { color: var(--red); }
+  .c-cogs .ex-dot { background: var(--red); }
+
+  .c-dep .card-num { color: var(--purple); }
+  .c-dep .card-label { color: var(--purple); }
+  .c-dep .card-band { background: var(--purple); }
+  .c-dep .callout { border-left-color: var(--purple); }
+  .c-dep .callout-title { color: var(--purple); }
+  .c-dep .ex-dot { background: var(--purple); }
+
+  .c-sunk .card-num { color: var(--slate); }
+  .c-sunk .card-label { color: var(--slate); }
+  .c-sunk .card-band { background: var(--slate); }
+  .c-sunk .callout { border-left-color: var(--slate); }
+  .c-sunk .callout-title { color: var(--slate); }
+  .c-sunk .ex-dot { background: var(--slate); }
+
+  /* Cheat sheet */
+  .c-summary .card-num { color: var(--gold); }
+  .c-summary .card-label { color: var(--gold); }
+  .c-summary .card-band { background: var(--gold); }
+
+  .cheat {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .cheat th {
+    background: #3a2810;
+    color: #fff8ee;
+    padding: 12px 14px;
     text-align: left;
     font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
   }
-  .compare th:first-child { border-radius: 10px 0 0 0; }
-  .compare th:last-child { border-radius: 0 10px 0 0; }
-  .compare td {
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--border);
+  .cheat td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
     vertical-align: top;
   }
-  .compare tr:last-child td { border-bottom: none; }
-  .compare tr:nth-child(even) td { background: #faf6f0; }
-  .compare td:first-child { font-weight: 700; }
-
-  .footer {
-    text-align: center;
-    padding: 30px 20px;
-    color: var(--muted);
-    font-size: 0.8rem;
+  .cheat tr:last-child td { border-bottom: none; }
+  .cheat tr:nth-child(even) td { background: var(--bg-warm); }
+  .cheat td:first-child { font-weight: 700; font-size: 0.85rem; }
+  .swatch {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
   }
 
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--line);
+    margin-top: 20px;
+  }
+  .footer a { color: var(--gold); text-decoration: none; }
+
   @media (max-width: 520px) {
-    .hero { padding: 40px 16px 36px; }
-    .hero h1 { font-size: 1.4rem; }
-    .card-header { flex-wrap: wrap; }
-    .stage { margin-left: 0; }
+    .hero { padding: 56px 20px 48px; }
+    .card-inner { padding: 24px 20px; }
+    .card-title { font-size: 1.3rem; }
+    .cheat { font-size: 0.76rem; }
+    .cheat th, .cheat td { padding: 8px 10px; }
   }
 </style>
 </head>
@@ -242,255 +380,278 @@
 
 <!-- HERO -->
 <div class="hero">
-  <h1>🥥 Finance Cards</h1>
-  <p>Understanding money in a coconut oil operation</p>
+  <div class="hero-emoji">🥥</div>
+  <h1 class="serif">Where the <em>Money</em> Goes</h1>
+  <p class="lede">A field guide to financial thinking in a coconut oil operation — from fresh nuts to pressed oil.</p>
 </div>
 
-<!-- PROCESS BAR -->
-<div class="process-wrap">
-  <div class="process">
-    <div class="step">🥥 Fresh Coconuts</div>
-    <span class="arrow">→</span>
-    <div class="step">🔥 Copra <span style="opacity:.6;font-weight:400">drying</span></div>
-    <span class="arrow">→</span>
-    <div class="step">🏭 Pressing</div>
-    <span class="arrow">→</span>
-    <div class="step">🛢️ Coconut Oil</div>
+<!-- PROCESS FLOW -->
+<div class="flow">
+  <div class="flow-step">
+    <div class="circle">🥥</div>
+    <div class="lbl">Fresh</div>
+  </div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step">
+    <div class="circle">🔥</div>
+    <div class="lbl">Copra</div>
+  </div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step">
+    <div class="circle">🏭</div>
+    <div class="lbl">Press</div>
+  </div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step">
+    <div class="circle">🛢️</div>
+    <div class="lbl">Oil</div>
   </div>
 </div>
 
 <div class="container">
 
+  <div class="intro">
+    <p class="serif">Every baht that enters the business lands in one of several buckets. Knowing which bucket — and why — is the difference between managing a business and being managed by it.</p>
+  </div>
+
   <!-- CARD 1: CapEx -->
   <div class="card c-capex">
-    <div class="card-top">
-      <div class="card-header">
-        <div class="card-icon">🏭</div>
-        <div class="card-titles">
-          <div class="card-title">CapEx</div>
-          <div class="card-subtitle">Capital Expenditure — buying assets that last</div>
+    <div class="card-band"></div>
+    <div class="card-inner">
+      <div class="card-head">
+        <div class="card-num serif">01</div>
+        <div class="card-headtext">
+          <div class="card-label">Capital Expenditure</div>
+          <div class="card-title serif">Building the Engine</div>
         </div>
       </div>
-    </div>
-    <div class="card-body">
-      <div class="definition">
-        <strong>Money spent to buy or improve long-term assets</strong> (lasting &gt;1 year). These are investments in productive capacity — not day-to-day costs.
+      <p class="narrative">
+        Before a single drop of oil is pressed, money must be sunk into things that <strong>last years, not weeks</strong>. The drying kiln, the press machine, the warehouse, the delivery truck — these are the bones of the operation. You buy them once, and they generate value for a decade.
+      </p>
+      <div class="callout">
+        <div class="callout-title">The Rule</div>
+        <div class="callout-body">If it lasts <strong>more than a year</strong> and helps produce income over time, it's CapEx. It goes on the <strong>Balance Sheet</strong> as an asset — not expensed all at once.</div>
       </div>
-      <div class="section-label">🥥 Examples</div>
-      <ul class="example-list">
-        <li>Copra drying kilns / smoke dryers <span class="stage stage-1">Stage 1</span></li>
-        <li>Oil press machines (screw press / hydraulic) <span class="stage stage-2">Stage 2</span></li>
-        <li>Building the drying facility & pressing warehouse</li>
-        <li>Delivery trucks</li>
-        <li>Filtration & refining equipment <span class="stage stage-2">Stage 2</span></li>
-      </ul>
-      <div class="rule">
-        <strong>Test:</strong> Lasts &gt;1 year &amp; produces income over time? → <strong>CapEx</strong>. Goes on the <strong>Balance Sheet</strong> as an asset, depreciated over its life.
+      <div class="examples">
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Copra drying kilns & smoke dryers</span><span class="ex-tag tag-1">Stage 1</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Oil press machines (screw or hydraulic)</span><span class="ex-tag tag-2">Stage 2</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Facility construction & warehouse</span><span class="ex-tag tag-all">Both</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Delivery trucks</span><span class="ex-tag tag-all">Both</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Filtration & refining equipment</span><span class="ex-tag tag-2">Stage 2</span></div>
+      </div>
+      <div class="takeaway">
+        <div class="takeaway-label">Remember</div>
+        <div class="takeaway-text serif">CapEx is planting trees. You pay now, but the fruit comes over many seasons.</div>
       </div>
     </div>
   </div>
 
   <!-- CARD 2: OpEx -->
   <div class="card c-opex">
-    <div class="card-top">
-      <div class="card-header">
-        <div class="card-icon">⚙️</div>
-        <div class="card-titles">
-          <div class="card-title">OpEx</div>
-          <div class="card-subtitle">Operating Expenditure — keeping the doors open</div>
+    <div class="card-band"></div>
+    <div class="card-inner">
+      <div class="card-head">
+        <div class="card-num serif">02</div>
+        <div class="card-headtext">
+          <div class="card-label">Operating Expenditure</div>
+          <div class="card-title serif">Keeping the Lights On</div>
         </div>
       </div>
-    </div>
-    <div class="card-body">
-      <div class="definition">
-        <strong>Recurring costs to keep the business running</strong> day to day. Consumed within the year — doesn't create lasting assets.
+      <p class="narrative">
+        The kiln needs firewood. The press needs electricity. Workers need wages. These costs don't build assets — they <strong>keep the machine running</strong>. Every month, regardless of how much oil you sell, OpEx is the heartbeat that must keep beating.
+      </p>
+      <div class="callout">
+        <div class="callout-title">The Rule</div>
+        <div class="callout-body">If it's a <strong>recurring cost consumed within a year</strong> — rent, utilities, wages, maintenance — it's OpEx. It hits the <strong>Income Statement</strong> as an expense in the period it's used.</div>
       </div>
-      <div class="section-label">🥥 Examples</div>
-      <ul class="example-list">
-        <li>Firewood / fuel for drying kilns <span class="stage stage-1">Stage 1</span></li>
-        <li>Electricity for presses & facility <span class="stage stage-2">Stage 2</span></li>
-        <li>Wages — splitters, drying workers, press operators</li>
-        <li>Machine maintenance & repairs</li>
-        <li>Rent, insurance, marketing, admin</li>
-      </ul>
-      <div class="rule">
-        <strong>Test:</strong> Recurring cost consumed in &lt;1 year? → <strong>OpEx</strong>. Goes on the <strong>Income Statement</strong> as an expense.
+      <div class="examples">
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Firewood / fuel for drying kilns</span><span class="ex-tag tag-1">Stage 1</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Electricity for presses & facility</span><span class="ex-tag tag-2">Stage 2</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Wages — splitters, dryers, press operators</span><span class="ex-tag tag-all">Both</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Machine maintenance & repairs</span><span class="ex-tag tag-all">Both</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Rent, insurance, marketing, admin</span><span class="ex-tag tag-all">Both</span></div>
+      </div>
+      <div class="takeaway">
+        <div class="takeaway-label">Remember</div>
+        <div class="takeaway-text serif">OpEx is the fuel. Stop feeding it, and even the best machine goes silent.</div>
       </div>
     </div>
   </div>
 
   <!-- CARD 3: Working Capital -->
   <div class="card c-wc">
-    <div class="card-top">
-      <div class="card-header">
-        <div class="card-icon">💧</div>
-        <div class="card-titles">
-          <div class="card-title">Working Capital</div>
-          <div class="card-subtitle">The cash that keeps the cycle turning</div>
+    <div class="card-band"></div>
+    <div class="card-inner">
+      <div class="card-head">
+        <div class="card-num serif">03</div>
+        <div class="card-headtext">
+          <div class="card-label">Working Capital</div>
+          <div class="card-title serif">The Oxygen Between Pay and Receive</div>
         </div>
       </div>
-    </div>
-    <div class="card-body">
-      <div class="definition">
-        Money tied up in <strong>day-to-day operations</strong>. It bridges the gap between paying for inputs and getting paid by buyers.
-        <br><br>
-        <strong>Formula:</strong> Current Assets − Current Liabilities<br>
-        <em style="color:var(--muted);font-size:0.85rem">(Cash + Inventory + Receivables) − (Payables + Short-term debt)</em>
+      <p class="narrative">
+        Here's the squeeze: you pay farmers for coconuts <strong>this week</strong>. You pay for firewood and wages <strong>this week</strong>. But the oil buyer? They pay you in <strong>30 to 60 days</strong>. Working capital is the money that bridges that gap — the cash sitting in inventory, in unpaid invoices, in the bank.
+      </p>
+      <div class="callout">
+        <div class="callout-title">The Formula</div>
+        <div class="callout-body"><strong>Current Assets − Current Liabilities</strong><br>(Cash + Inventory + Receivables) − (Payables + Short-term debt)</div>
       </div>
-      <div class="section-label">🥥 Examples</div>
-      <ul class="example-list">
-        <li>Cash to buy fresh coconuts from farmers</li>
-        <li>Value of copra in storage (not yet pressed)</li>
-        <li>Value of finished oil in inventory (not yet sold)</li>
-        <li>Money customers owe you (receivables)</li>
-        <li>Unpaid supplier invoices (payables)</li>
-      </ul>
-      <div class="rule">
-        <strong>Why it matters:</strong> You pay farmers & fuel NOW, but buyers pay 30–60 days later. Run out of working capital → production stops, even if profitable on paper.
+      <div class="examples">
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Cash to buy fresh coconuts from farmers</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Copra in storage — dried but not yet pressed</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Finished oil in inventory — not yet sold</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Money customers owe you (receivables)</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Unpaid supplier invoices (payables)</span></div>
+      </div>
+      <div class="takeaway">
+        <div class="takeaway-label">Remember</div>
+        <div class="takeaway-text serif">A business can be profitable and still go bankrupt. Profit is theory; working capital is survival.</div>
       </div>
     </div>
   </div>
 
   <!-- CARD 4: COGS -->
   <div class="card c-cogs">
-    <div class="card-top">
-      <div class="card-header">
-        <div class="card-icon">🛒</div>
-        <div class="card-titles">
-          <div class="card-title">COGS</div>
-          <div class="card-subtitle">Cost of Goods Sold — direct cost per unit</div>
+    <div class="card-band"></div>
+    <div class="card-inner">
+      <div class="card-head">
+        <div class="card-num serif">04</div>
+        <div class="card-headtext">
+          <div class="card-label">Cost of Goods Sold</div>
+          <div class="card-title serif">What Each Litre Actually Costs</div>
         </div>
       </div>
-    </div>
-    <div class="card-body">
-      <div class="definition">
-        The <strong>direct costs of producing</strong> each unit of oil sold. No production = no COGS. These costs scale with volume.
+      <p class="narrative">
+        For every litre of oil that leaves the door, certain costs went directly into making it. The coconuts. The labour to split and dry them. The firewood to dry the copra. The bottle, cap, and label. These are <strong>not overhead</strong> — they are the cost of the product itself. No production, no COGS.
+      </p>
+      <div class="callout">
+        <div class="callout-title">The Rule</div>
+        <div class="callout-body">If it scales <strong>directly with volume</strong> — more oil means more cost — it's COGS. <strong>Revenue − COGS = Gross Profit.</strong> This is the first and most important measure of whether the product itself makes economic sense.</div>
       </div>
-      <div class="section-label">🥥 Per Litre of Oil</div>
-      <ul class="example-list">
-        <li>Fresh coconuts purchased (raw input) <span class="stage stage-1">Stage 1</span></li>
-        <li>Direct labor — splitting, drying, pressing <span class="stage stage-all">Both</span></li>
-        <li>Fuel for drying (allocated per batch) <span class="stage stage-1">Stage 1</span></li>
-        <li>Bottles, caps, labels per unit</li>
-        <li>Quality testing supplies per batch</li>
-      </ul>
-      <div class="rule">
-        <strong>Test:</strong> Scales directly with production volume? → <strong>COGS</strong>. Revenue − COGS = <strong>Gross Profit</strong>.
+      <div class="examples">
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Fresh coconuts purchased from farmers</span><span class="ex-tag tag-1">Stage 1</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Direct labor — splitting, drying, pressing</span><span class="ex-tag tag-all">Both</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Fuel for drying (per batch allocation)</span><span class="ex-tag tag-1">Stage 1</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Bottles, caps, labels, sealant</span><span class="ex-tag tag-2">Stage 2</span></div>
+        <div class="ex-item"><span class="ex-dot"></span><span class="ex-text">Quality testing supplies per batch</span><span class="ex-tag tag-all">Both</span></div>
+      </div>
+      <div class="takeaway">
+        <div class="takeaway-label">Remember</div>
+        <div class="takeaway-text serif">If gross profit per litre is negative, no amount of volume will save you. Fix the unit economics first.</div>
       </div>
     </div>
   </div>
 
   <!-- CARD 5: Depreciation -->
   <div class="card c-dep">
-    <div class="card-top">
-      <div class="card-header">
-        <div class="card-icon">📉</div>
-        <div class="card-titles">
-          <div class="card-title">Depreciation</div>
-          <div class="card-subtitle">Spreading CapEx cost over useful life</div>
+    <div class="card-band"></div>
+    <div class="card-inner">
+      <div class="card-head">
+        <div class="card-num serif">05</div>
+        <div class="card-headtext">
+          <div class="card-label">Depreciation</div>
+          <div class="card-title serif">The Slow Burn of CapEx</div>
         </div>
       </div>
-    </div>
-    <div class="card-body">
-      <div class="definition">
-        Instead of taking the full CapEx hit in year 1, you <strong>expense a portion each year</strong> over the asset's useful life. It's an accounting allocation — <strong>not cash going out</strong>.
+      <p class="narrative">
+        When you buy a press machine for a million baht, the cash leaves the bank <strong>once</strong>. But the income statement doesn't take the full hit in year one. Instead, the cost is <strong>spread across the asset's useful life</strong> — a little each year, matching the years it actually helps produce revenue. It's not cash going out. It's accounting catching up to reality.
+      </p>
+      <div class="callout">
+        <div class="callout-title">How It Works</div>
+        <div class="callout-body">
+          <strong>Drying kiln:</strong> ฿300K ÷ 10 years = ฿30K/year<br>
+          <strong>Oil press:</strong> ฿1M ÷ 10 years = ฿100K/year<br>
+          <strong>Delivery truck:</strong> ฿800K ÷ 8 years = ฿100K/year
+        </div>
       </div>
-      <div class="section-label">🥥 Examples</div>
-      <ul class="example-list">
-        <li>Drying kiln: ฿300K, 10-yr life → ฿30K/year</li>
-        <li>Oil press: ฿1M, 10-yr life → ฿100K/year</li>
-        <li>Delivery truck: ฿800K, 8-yr life → ฿100K/year</li>
-      </ul>
-      <div class="rule">
-        <strong>Key idea:</strong> CapEx is the purchase (cash out once). Depreciation is how that cost <em>appears on the income statement over time</em>.
+      <div class="takeaway">
+        <div class="takeaway-label">Remember</div>
+        <div class="takeaway-text serif">CapEx is the purchase. Depreciation is the story of that purchase, told one year at a time.</div>
       </div>
     </div>
   </div>
 
   <!-- CARD 6: Sunk Cost -->
   <div class="card c-sunk">
-    <div class="card-top">
-      <div class="card-header">
-        <div class="card-icon">⚓</div>
-        <div class="card-titles">
-          <div class="card-title">Sunk Cost</div>
-          <div class="card-subtitle">Past spending — don't let it trap you</div>
+    <div class="card-band"></div>
+    <div class="card-inner">
+      <div class="card-head">
+        <div class="card-num serif">06</div>
+        <div class="card-headtext">
+          <div class="card-label">Sunk Cost</div>
+          <div class="card-title serif">Money That's Gone</div>
         </div>
       </div>
-    </div>
-    <div class="card-body">
-      <div class="definition">
-        Money <strong>already spent and unrecoverable</strong>. It cannot be changed by any future decision. <em>Sunk costs must not influence future choices.</em>
+      <p class="narrative">
+        The ฿50,000 spent on market research before launch. The deposit on a dryer you didn't buy. The R&D into coconut flour that never sold. This money is <strong>gone</strong>. It cannot be unspent. The only question that matters is: <em>given where we are now, what's the best use of the next baht?</em>
+      </p>
+      <div class="callout">
+        <div class="callout-title">The Trap</div>
+        <div class="callout-body">"We already spent ฿200K on that old dryer — we should keep using it even though it's slow." <strong>Wrong.</strong> The ฿200K is gone regardless. Compare only <strong>future costs</strong> against <strong>future benefits</strong>. The past is the past.</div>
       </div>
-      <div class="section-label">🥥 Examples</div>
-      <ul class="example-list">
-        <li>Market research done before launching</li>
-        <li>Non-refundable deposit on equipment not purchased</li>
-        <li>R&D for a byproduct that never sold</li>
-      </ul>
-      <div class="rule">
-        <strong>Trap:</strong> "We already spent ฿200K on that old dryer, we should keep using it." → <strong>Wrong.</strong> Compare only future costs vs. benefits.
+      <div class="takeaway">
+        <div class="takeaway-label">Remember</div>
+        <div class="takeaway-text serif">Never let yesterday's spending hold tomorrow's decision hostage.</div>
       </div>
     </div>
   </div>
 
-  <!-- SUMMARY CARD -->
+  <!-- CHEAT SHEET -->
   <div class="card c-summary">
-    <div class="card-top">
-      <div class="card-header">
-        <div class="card-icon">📋</div>
-        <div class="card-titles">
-          <div class="card-title">Cheat Sheet</div>
-          <div class="card-subtitle">All types at a glance</div>
+    <div class="card-band"></div>
+    <div class="card-inner">
+      <div class="card-head">
+        <div class="card-num serif">07</div>
+        <div class="card-headtext">
+          <div class="card-label">Cheat Sheet</div>
+          <div class="card-title serif">All Six, Side by Side</div>
         </div>
       </div>
-    </div>
-    <div class="card-body">
-      <div class="compare-wrap">
-        <table class="compare">
+      <div style="overflow-x:auto;">
+        <table class="cheat">
           <thead>
             <tr>
               <th>Type</th>
               <th>Horizon</th>
-              <th>Where</th>
-              <th>Example</th>
+              <th>Where it lives</th>
+              <th>In the coconut oil business</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style="color:var(--capex)">CapEx</td>
-              <td>&gt;1 year</td>
-              <td>Balance Sheet</td>
-              <td>Drying kiln, press machine</td>
+              <td><span class="swatch" style="background:var(--green)"></span>CapEx</td>
+              <td>&gt; 1 year</td>
+              <td>Balance Sheet (asset)</td>
+              <td>Drying kiln, press machine, truck</td>
             </tr>
             <tr>
-              <td style="color:var(--opex)">OpEx</td>
-              <td>≤1 year</td>
-              <td>Income Statement</td>
+              <td><span class="swatch" style="background:var(--orange)"></span>OpEx</td>
+              <td>≤ 1 year, recurring</td>
+              <td>Income Statement (expense)</td>
               <td>Firewood, electricity, wages</td>
             </tr>
             <tr>
-              <td style="color:var(--cogs)">COGS</td>
-              <td>Per unit</td>
-              <td>Income Statement</td>
+              <td><span class="swatch" style="background:var(--red)"></span>COGS</td>
+              <td>Per unit produced</td>
+              <td>Income Statement (above gross profit)</td>
               <td>Coconuts, bottles, direct labor</td>
             </tr>
             <tr>
-              <td style="color:var(--wc)">Working Capital</td>
-              <td>Short-term</td>
-              <td>Balance Sheet</td>
-              <td>Cash, copra & oil inventory</td>
+              <td><span class="swatch" style="background:var(--blue)"></span>Working Capital</td>
+              <td>Short-term cycle</td>
+              <td>Balance Sheet (current A − L)</td>
+              <td>Cash, copra inventory, oil inventory</td>
             </tr>
             <tr>
-              <td style="color:var(--dep)">Depreciation</td>
-              <td>Over asset life</td>
-              <td>Income Statement</td>
+              <td><span class="swatch" style="background:var(--purple)"></span>Depreciation</td>
+              <td>Spread over asset life</td>
+              <td>Income Statement (non-cash)</td>
               <td>Kiln ฿30K/yr, press ฿100K/yr</td>
             </tr>
             <tr>
-              <td style="color:var(--sunk)">Sunk Cost</td>
-              <td>Past</td>
-              <td>Irrelevant</td>
+              <td><span class="swatch" style="background:var(--slate)"></span>Sunk Cost</td>
+              <td>Past, unrecoverable</td>
+              <td>Irrelevant to future decisions</td>
               <td>Market research, old deposits</td>
             </tr>
           </tbody>
@@ -502,7 +663,8 @@
 </div>
 
 <div class="footer">
-  🥥 Finance Cards · Coconut Oil Operations · <a href="https://github.com/little0xbear" style="color:var(--muted)">little0xbear</a>
+  🥥 <strong>Where the Money Goes</strong> — Finance cards for coconut oil operations<br>
+  <a href="https://github.com/little0xbear/coconut-oil-finance-cards">View source</a>
 </div>
 
 </body>
